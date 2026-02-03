@@ -9,23 +9,23 @@ The live demo didn’t execute due to an expired service principal. I’ve inclu
 
 **Q&A recap**
 
-* **DEEG vs AppProxy**
-  DEEG and AppProxy will coexist. DEEG is the default for system-to-system outbound API integrations, while AppProxy remains supported for specific access scenarios.
+“What is the client_id for? Is it one per team or something else?”
+Client IDs are issued per environment after GIS approval and represent the service identity used by DEEG and IAM for authentication and audit. They are not tied to individual users.
 
-* **Firewall whitelisting**
-  Firewall rules are still required for basic connectivity. DEEG sits on top of that and enforces authentication, routing, and audit.
+“Is there a timeline to convert everything to DEEG?”
+There is no blanket migration timeline. DEEG is the default for new outbound API integrations, while existing integrations follow current GIS guidance.
 
-* **Does a 200 response prove connectivity?**
-  Yes. A successful token response confirms firewall access, DEEG routing, and IAM authentication are all working end to end.
+“Did we fix CORP3 DEEG already? It didn’t work when we tried.”
+Yes. Connectivity is working in the CORP3 environment, as confirmed by the successful test run.
 
-* **Client ID usage**
-  Client IDs are issued per environment after GIS approval and represent the service identity used by DEEG and IAM for authentication and audit.
+“Is DEEG applicable only for service ID usage? Can I use my own user ID?”
+DEEG is designed for service identities only. User IDs are out of scope, as DEEG supports system-to-system, non-interactive API traffic.
 
-* **Azure to on-prem connectivity**
-  Platform traffic such as Azure AD authentication (for example, login.microsoftonline.com via https_proxy) is unchanged. DEEG is used for governed application-level data exchange, not platform dependencies.
+“What happens when we need to connect from Azure to on-prem? We currently force https_proxy to login.microsoftonline.com.”
+That behavior is unchanged. Using https_proxy for Azure AD authentication is expected platform control-plane traffic and is not a DEEG use case.
 
-* **HVDS**
-  DEEG is not related to HVDS. HVDS is for end-user virtual desktops, while DEEG is for system-to-system API traffic.
+“Does DEEG affect HVDS usage or require whitelisting HVDS IPs?”
+No. DEEG is not related to HVDS. HVDS supports end-user virtual desktops, while DEEG governs system-to-system API traffic.
 
 We’ll plan to run the full demo and walk through the script in more detail in the next engineering call.
 
