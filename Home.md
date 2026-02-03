@@ -1,81 +1,35 @@
-## Slide 1 — Overview & Purpose
+Hi everyone,
 
-Script (30–40 sec):
+Thanks again for the time today and for the good discussion.
 
-“I want to spend a few minutes walking through DEEG and why we’re seeing it more and more as the standard solution for outbound API integrations.
+Attached are the slides from the DEEG overview session.
 
-At a high level, DEEG is the bank’s standard edge gateway for secure, system-to-system data exchange over APIs.
+**Demo update**
+The live demo didn’t execute due to an expired service principal. I’ve included a screenshot below from a successful run, which shows a 200 response and token issuance, confirming DEEG connectivity and authentication.
 
-Starting in early 2023, GIS issued guidance around APIs hosted on AppProxy, mainly because AppProxy often runs in pass-through mode and in some cases relies on basic auth. That pattern doesn’t meet current GIS requirements, which is why we started seeing P2 findings.
+**Q&A recap**
 
-As a result, DEEG is now the recommended solution for external outbound API integration.”
+* **DEEG vs AppProxy**
+  DEEG and AppProxy will coexist. DEEG is the default for system-to-system outbound API integrations, while AppProxy remains supported for specific access scenarios.
 
-Pause. Don’t explain more here.
+* **Firewall whitelisting**
+  Firewall rules are still required for basic connectivity. DEEG sits on top of that and enforces authentication, routing, and audit.
 
-## Slide 2 — Outbound Integration Pattern
+* **Does a 200 response prove connectivity?**
+  Yes. A successful token response confirms firewall access, DEEG routing, and IAM authentication are all working end to end.
 
-Script (20–30 sec):
+* **Client ID usage**
+  Client IDs are issued per environment after GIS approval and represent the service identity used by DEEG and IAM for authentication and audit.
 
-“This diagram shows the standard outbound integration pattern using DEEG.
+* **Azure to on-prem connectivity**
+  Platform traffic such as Azure AD authentication (for example, login.microsoftonline.com via https_proxy) is unchanged. DEEG is used for governed application-level data exchange, not platform dependencies.
 
-Internal applications don’t call vendor APIs directly. All outbound traffic goes through DEEG in the DMZ.
+* **HVDS**
+  DEEG is not related to HVDS. HVDS is for end-user virtual desktops, while DEEG is for system-to-system API traffic.
 
-DEEG is the control point. It enforces authentication, routing, and audit, and only then forwards traffic to the external API.
+We’ll plan to run the full demo and walk through the script in more detail in the next engineering call.
 
-This is the core model the bank is standardizing on.”
+Please feel free to reach out if there are additional questions or specific scenarios you’d like to discuss.
 
-Stop. Let people look at it.
-
-## Slide 3 — DEEG vs AppProxy vs Firewall
-
-Script (30–45 sec):
-
-“This slide usually answers most of the ‘why not just AppProxy’ questions.
-
-Firewall whitelisting is just basic connectivity. It answers whether packets can flow, nothing more.
-
-AppProxy controls access to applications, either for users or services, but it’s not designed for governed data exchange.
-
-DEEG is API-aware. It’s built around service identity, OAuth2, routing, and audit. That’s why it’s the preferred pattern for system-to-system integrations.”
-
-If someone nods, move on. If they look confused, repeat the last sentence only.
-
-## Slide 4 — Impact to Existing Integrations
-
-Script (45–60 sec):
-
-“So what does this actually mean for existing integrations?
-
-GIS has confirmed closure of the AppProxy security findings, and the strategic direction is to continue using DEEG as the default for outbound APIs.
-
-There are still edge cases where DEEG doesn’t support a use case, and in those cases AppProxy may still be allowed.
-
-But AppProxy remains pass-through and doesn’t support HSM integration, so the ownership and compliance responsibility stays with the application team.
-
-The key takeaway is: new outbound API integrations should default to DEEG.”
-
-This slide reassures people. Keep your tone calm.
-
-## Slide 5 — Connectivity Demo
-
-Script (30–45 sec):
-
-“This is a very simple connectivity demo.
-
-The script performs an OAuth2 client-credentials flow against DEEG to obtain an access token.
-
-If this call returns a 200 and a token, it confirms firewall access, DEEG routing, authentication, and IAM integration are all working.
-
-The code itself isn’t the point — the successful response is.”
-
-Do not read code. Ever.
-
-## Slide 6 — References and Documentation
-
-Script (15–20 sec):
-
-“These are the main references if you want to dig deeper.
-
-The onboarding guide is the best place to start, and the Azure AD token example is useful if you’re testing connectivity locally.
-
-Happy to share these links after the session.”
+Thanks,
+Sean
